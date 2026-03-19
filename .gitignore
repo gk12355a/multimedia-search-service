@@ -1,0 +1,5 @@
+venv
+.env
+__pycache__
+chroma_db
+upload_to_db.py
