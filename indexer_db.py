@@ -2,6 +2,7 @@ import os
 import requests
 import pymysql
 from PIL import Image
+import pillow_avif
 from io import BytesIO
 import uuid
 import warnings
@@ -16,7 +17,7 @@ DB_CONFIG = {
     'port': 6033,
     'user': 'dtkien5',
     'password': 'Kien2005@gym',
-    'database': 'db2026_03_02',
+    'database': 'db2026_03_25',
 }
 
 def download_image(url):
