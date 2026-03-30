@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: multimedia-search-deployment
+  namespace: meeting-system
+  labels:
+    app: multimedia-search
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: multimedia-search
+  template:
+    metadata:
+      labels:
+        app: multimedia-search
+    spec:
+      containers:
+        - name: multimedia-search
+          image: kien2005/multimedia-search-service:latest # Thay bằng image thực tế của bạn
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8005
+          envFrom:
+            - configMapRef:
+                name: multimedia-search-config
+            - secretRef:
+                name: multimedia-search-secrets
+          volumeMounts:
+            - name: chroma-storage
+              mountPath: /app/chroma_db
+            - name: image-data-storage
+              mountPath: /app/data # Tuỳ vào bạn map code với container thế nào, file tĩnh đang gọi d:\Projects\CMCGlobal\data
+          resources:
+            requests:
+              cpu: 1000m
+              memory: 2Gi
+            limits:
+              cpu: 2000m
+              memory: 4Gi
+      volumes:
+        - name: chroma-storage
+          persistentVolumeClaim:
+            claimName: multimedia-chroma-pvc # Dùng PVC dành riêng cho multimedia search
+        - name: image-data-storage
+          hostPath:
+            path: /path/to/shared/images # Sửa lại đường dẫn host chứa hình ảnh của bạn thay vì dùng ổ D: hardcode trong k8s
+            type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: multimedia-search-svc
+  namespace: meeting-system
+spec:
+  selector:
+    app: multimedia-search
+  ports:
+    - protocol: TCP
+      port: 8005
+      targetPort: 8005
+  type: ClusterIP

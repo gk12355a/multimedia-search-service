@@ -6,14 +6,17 @@ from PIL import Image
 import pillow_avif
 import chromadb
 from feature_extractor import FeatureExtractor
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Database Config
 DB_CONFIG = {
-    'host': '192.168.23.11',
-    'port': 6033,
-    'user': 'dtkien5',
-    'password': 'Kien2005@gym',
-    'database': 'db2026_03_25',
+    'host': os.getenv('DB_HOST', '192.168.23.11'),
+    'port': int(os.getenv('DB_PORT', 6033)),
+    'user': os.getenv('DB_USER', 'dtkien5'),
+    'password': os.getenv('DB_PASSWORD', 'Kien2005@gym'),
+    'database': os.getenv('DB_NAME', 'db2026_03_25'),
     'autocommit': True
 }
 

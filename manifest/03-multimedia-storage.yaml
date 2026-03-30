@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: multimedia-chroma-pv
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteMany
+  nfs:
+    server: 192.168.23.114       # IP NFS Server
+    path: "/srv/nfs/multimedia_chroma" # Thư mục chứa chroma db cho service này
+  persistentVolumeReclaimPolicy: Retain
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: multimedia-chroma-pvc
+  namespace: meeting-system
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 5Gi
+  volumeName: multimedia-chroma-pv
+  storageClassName: ""

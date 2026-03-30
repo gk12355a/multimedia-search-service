@@ -60,7 +60,7 @@ async def search_image(file: UploadFile = File(...), top_k: int = Form(5)):
             
             # Confidence Threshold: Only boost if the top match is nearly identical (distance < 0.05)
             # This prevents amplifying wrong semantic classes when the top match is just a random guess.
-            if best_db_id is not None and best_match.get('distance', 1.0) < 0.05:
+            if best_db_id is not None and best_match.get('distance', 1.0) < 0.25:
                 for res in raw_results:
                     res_metadata = res.get('metadata') or {}
                     if res_metadata.get('db_id') == best_db_id:
