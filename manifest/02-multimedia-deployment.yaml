@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: multimedia-search
-          image: kien2005/multimedia-search-service:latest # Thay bằng image thực tế của bạn
+          image: gk123a/multimedia-search-service:latest # Thay bằng image thực tế của bạn
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8005
