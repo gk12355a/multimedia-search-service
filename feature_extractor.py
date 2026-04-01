@@ -14,10 +14,6 @@ class FeatureExtractor:
         self.model.eval()
 
     def extract_feature(self, img: Image.Image):
-        """
-        Extract a deep semantic feature vector from a PIL Image using OpenAI CLIP.
-        Returns a normalized 1D numpy array.
-        """
         # Ensure image is in RGB format
         if img.mode != 'RGB':
             img = img.convert('RGB')

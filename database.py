@@ -14,7 +14,7 @@ class ImageDatabase:
             metadata={"hnsw:space": "cosine"}
         )
         
-    def add_image(self, feature_vector: list, image_path: str, metadata: dict = None):
+    def add_image(self, feature_vector: list, image_path: str, metadata: dict = None, doc_id: str = None):
         """
         Add a single image's feature vector to the database.
         """
@@ -22,8 +22,9 @@ class ImageDatabase:
             metadata = {}
         metadata["image_path"] = image_path
         
-        # We can use the image path as ID or generate a uuid
-        doc_id = str(uuid.uuid4())
+        # We use the provided doc_id, or generate a random uuid if none is provided
+        if doc_id is None:
+            doc_id = str(uuid.uuid4())
         
         self.collection.add(
             ids=[doc_id],
